@@ -71,7 +71,7 @@ async def _connect_dialog_content(ctx) -> ui.Stack:
     connect_btn = ui.Button(
         "Add another Google account" if connected_rows else "Continue with Google",
         icon="ExternalLink", variant="primary" if not connected_rows else "secondary",
-        full_width=True, on_click=ui.Open(url),
+        on_click=ui.Open(url),
     )
 
     if connected_rows:
@@ -137,8 +137,7 @@ async def yt_nav(ctx, active_channel: str = "", **kwargs):
     docs = await accounts.all_accounts(ctx)
 
     connect_btn = ui.Button(
-        "Connect Google Account", icon="Plus", variant="primary", full_width=True,
-        on_click=ui.Call("__panel__yt_connect_dialog"),
+        "Connect Google Account", icon="Plus", variant="primary", on_click=ui.Call("__panel__yt_connect_dialog"),
     )
 
     if not docs:
@@ -158,8 +157,7 @@ async def yt_nav(ctx, active_channel: str = "", **kwargs):
         on_change=ui.Call("switch_account", account="{{value}}"),
     )
     add_account_btn = ui.Button(
-        "Add another Google account", icon="Plus", variant="ghost", full_width=True,
-        on_click=ui.Call("__panel__yt_connect_dialog"),
+        "Add another Google account", icon="Plus", variant="ghost", on_click=ui.Call("__panel__yt_connect_dialog"),
     )
 
     all_options = await _channel_options(ctx)
@@ -195,8 +193,7 @@ async def yt_nav(ctx, active_channel: str = "", **kwargs):
         ui.Divider(label="Channels"),
         ui.List(items=channel_items) if channel_items else ui.Empty(message="No channels on this account yet.", icon="Youtube"),
         ui.Divider(),
-        ui.Button("App Settings", icon="Settings", variant="secondary", full_width=True,
-                  on_click=ui.Call("__panel__yt_settings2")),
+        ui.Button("App Settings", icon="Settings", variant="secondary", on_click=ui.Call("__panel__yt_settings2")),
     ])
 
 
