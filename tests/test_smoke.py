@@ -143,7 +143,11 @@ async def test_update_video_metadata_merges_only_given_fields(ctx, account):
 
 
 @pytest.mark.asyncio
-async def test_set_video_thumbnail_uploads_fetched_image(ctx, account):
+async def test_set_video_thumbnail_uploads_fetched_image(ctx, account, monkeypatch):
+    monkeypatch.setattr(
+        "youtube_client.socket.getaddrinfo",
+        lambda host, port, *a, **kw: [(2, 1, 6, "", ("93.184.216.34", 0))],
+    )
     ctx.http.push(body=b"fake-bytes", status=200, headers={"content-type": "image/jpeg"})
     ctx.http.push({})
     out = await h.set_video_thumbnail(
